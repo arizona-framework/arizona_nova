@@ -16,7 +16,7 @@
 
 -define(DEFAULT_LISTENER, nova_listener).
 -define(DRAIN_TIMEOUT, 5000).
--define(MOUNT_OPTS, [routes, compress, error_page, ws_opts, max_content_length]).
+-define(MOUNT_OPTS, [routes, compress, error_template, ws_opts, max_content_length]).
 
 %% --------------------------------------------------------------------
 %% Behaviour (application) callbacks

@@ -64,7 +64,7 @@ A complete application, with a live page beside a Nova controller, is in [`examp
 | `routes` | (required) | The Arizona route list |
 | `listener` | `nova_listener` | The Nova listener to mount on (the bootstrap application's) |
 | `drain_timeout` | `5000` | Milliseconds a stop waits for Arizona's sessions and requests |
-| `compress`, `error_page`, `ws_opts`, `max_content_length` | | As in `arizona_cowboy_server` |
+| `compress`, `error_template`, `ws_opts`, `max_content_length` | | As in `arizona_cowboy_server` |
 
 ## License
 

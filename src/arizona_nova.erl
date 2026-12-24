@@ -45,7 +45,7 @@ next node.
   bootstrap application's).
 - `drain_timeout` -- milliseconds a stop waits for Arizona's sessions and
   requests (default `5000`).
-- `compress`, `error_page`, `ws_opts`, `max_content_length` -- as in
+- `compress`, `error_template`, `ws_opts`, `max_content_length` -- as in
   `arizona_cowboy_server`.
 
 Arizona routes do not pass through Nova's plugins and security handlers:
