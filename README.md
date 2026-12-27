@@ -55,7 +55,7 @@ next node, and unmounts the routes; Nova keeps serving until its own shutdown.
 Arizona routes do not pass through Nova's plugins and security handlers: Arizona's own route
 `middlewares` (the CSRF Origin check among them) apply.
 
-A complete application, with a live page beside a Nova controller, is in [`example/`](example/).
+A complete application, with a live page beside a Nova controller, is in [`example/`](https://github.com/arizona-framework/arizona_nova/tree/main/example).
 
 ## Env
 
@@ -72,4 +72,4 @@ See [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## License
 
-[MIT](LICENSE)
+[MIT](LICENSE.md)

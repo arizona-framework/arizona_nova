@@ -20,34 +20,35 @@ See `.tool-versions` for the required Erlang/OTP and rebar3 versions
 ```bash
 git clone https://github.com/arizona-framework/arizona_nova.git
 cd arizona_nova
-rebar3 compile
+make compile
 ```
 
 ## Workflow
 
-- **`rebar3 ct`** -- runs the Common Test suite.
-- **`rebar3 fmt --check`**, **`rebar3 xref`** and **`rebar3 dialyzer`** -- the
-  static checks. CI runs them too.
-- **`example/`** -- a complete application with a test of its own. To run it
-  against this checkout, as CI does:
+Two commands cover day-to-day development:
 
-  ```bash
-  cd example
-  mkdir -p _checkouts
-  ln -s ../.. _checkouts/arizona_nova
-  rebar3 ct
-  ```
+- **`make precommit`** -- run before every commit. Formats the code,
+  compiles, and runs the Common Test suite.
+- **`make ci`** -- run before pushing, with your work committed: it fails on
+  uncommitted changes. Checks the formatting, runs elvis, hank, xref and
+  dialyzer, the test suite (at least 80 % of the lines covered), the example
+  application, and builds the docs.
+
+`example/` is a complete application with a test of its own.
+`make test-example` runs it against this checkout.
+
+See the `Makefile` for the other targets.
 
 ## License
 
-arizona_nova is licensed under the [MIT License](LICENSE), for all code.
+arizona_nova is licensed under the [MIT License](LICENSE.md), for all code.
 
 ## Reporting a bug
 
 arizona_nova is not perfect software and will be buggy.
 
-This repository has no issues of its own: report bugs in
-[Arizona's](https://github.com/arizona-framework/arizona/issues).
+Bugs can be reported via
+[GitHub issues: bug report](https://github.com/arizona-framework/arizona_nova/issues/new?template=bug_report.md).
 
 Some contributors and maintainers may be unpaid developers working on arizona_nova, in their own time,
 with limited resources. We ask for respect and understanding, and will provide the same back.
@@ -57,9 +58,15 @@ is solved, but also help prevent future regressions related to it.
 
 ## Requesting or implementing a feature
 
-Before requesting or implementing a new feature, search Arizona's
-[issues](https://github.com/arizona-framework/arizona/issues) (open or closed): it might already
-be in the works, or have been rejected. If there is none, open one there.
+Before requesting or implementing a new feature, do the following:
+
+- search, in existing [issues](https://github.com/arizona-framework/arizona_nova/issues) (open or closed),
+whether the feature might already be in the works, or has already been rejected,
+- make sure you're using the latest software release (or even the latest code, if you're going for
+_bleeding edge_).
+
+If this is done, open up a
+[GitHub issues: feature request](https://github.com/arizona-framework/arizona_nova/issues/new?template=feature_request.md).
 
 We may discuss details with you regarding the implementation, and its inclusion within the project.
 
@@ -70,7 +77,7 @@ and is repeatable in any way, should be tested.
 
 ### Code Style
 
-- run `rebar3 fmt` (CI checks it): `erlfmt` enforces no trailing whitespace, 4-space
+- run `make fmt` (`make precommit` does): `erlfmt` enforces no trailing whitespace, 4-space
   indentation, and a 100-character soft line limit
 - write small functions whenever possible, and use descriptive names for functions and variables
 - comment tricky or non-obvious decisions made to explain their rationale
