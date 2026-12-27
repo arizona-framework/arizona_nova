@@ -1,6 +1,6 @@
 {application, arizona_nova, [
     {description, "Arizona on the Nova web framework"},
-    {vsn, "git"},
+    {vsn, semver},
     {registered, [arizona_nova_sup]},
     {mod, {arizona_nova_app, []}},
     {applications, [
@@ -15,6 +15,8 @@
     {licenses, ["MIT"]},
     {links, [
         {"GitHub", "https://github.com/arizona-framework/arizona_nova"},
+        {"Docs", "https://hexdocs.pm/arizona_nova"},
+        {"Issues", "https://github.com/arizona-framework/arizona_nova/issues"},
         {"Arizona", "https://github.com/arizona-framework/arizona"},
         {"Nova", "https://github.com/novaframework/nova"}
     ]}
