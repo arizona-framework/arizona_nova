@@ -66,6 +66,10 @@ A complete application, with a live page beside a Nova controller, is in [`examp
 | `drain_timeout` | `5000` | Milliseconds a stop waits for Arizona's sessions and requests |
 | `compress`, `error_template`, `ws_opts`, `max_content_length` | | As in `arizona_cowboy_server` |
 
+## Contributing
+
+See [CONTRIBUTING.md](CONTRIBUTING.md).
+
 ## License
 
 [MIT](LICENSE)
