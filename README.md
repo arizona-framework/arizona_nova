@@ -13,10 +13,10 @@ untouched.
 
 ```erlang
 {deps, [
-    {nova, "0.21.12"},
-    {arizona, "0.5.0"},
-    {arizona_cowboy, "0.2.0"},
-    {arizona_nova, "0.2.0"}
+    nova,
+    arizona,
+    arizona_cowboy,
+    arizona_nova
 ]}.
 ```
 
