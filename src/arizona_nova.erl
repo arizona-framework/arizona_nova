@@ -1,5 +1,7 @@
 -module(arizona_nova).
 -moduledoc """
+Broken: `arizona_nova:does_not_exist/7`.
+
 Arizona on the Nova web framework.
 
 Nova owns the Cowboy listener and its routing; Arizona serves its own routes on
