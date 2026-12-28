@@ -20,7 +20,14 @@ the Arizona routes in the `arizona_nova` env:
         {bootstrap_application, my_app},
         {cowboy_configuration, #{
             port => 8080,
-            middleware_handlers => arizona_nova:middlewares()
+            middleware_handlers => [
+                arizona_cowboy_middleware,
+                nova_router,
+                nova_plugin_handler,
+                nova_security_handler,
+                nova_handler,
+                nova_plugin_handler
+            ]
         }}
     ]},
     {arizona_nova, [
@@ -33,7 +40,10 @@ the Arizona routes in the `arizona_nova` env:
 ].
 ```
 
-and list `arizona_nova` in your application's `applications`. When it starts it
+The list is what `middlewares/0` returns, spelled out since a config file holds terms, not calls.
+Code that sets the config calls `middlewares/0`, or `middlewares/1` for a customised chain.
+
+List `arizona_nova` in your application's `applications`. When it starts it
 mounts the routes on Nova's bootstrap listener; when it stops (before Nova,
 which it depends on) it drains Arizona's live sessions, which reconnect to the
 next node.
@@ -45,8 +55,8 @@ next node.
   bootstrap application's).
 - `drain_timeout` -- milliseconds a stop waits for Arizona's sessions and
   requests (default `5000`).
-- `compress`, `error_template`, `ws_opts`, `max_content_length` -- as in
-  `arizona_cowboy_server`.
+- `compress`, `error_template`, `ws_opts`, `max_content_length`, `max_query_keys` --
+  as in `arizona_cowboy_server`.
 
 Arizona routes do not pass through Nova's plugins and security handlers:
 Arizona's own route `middlewares` (the CSRF Origin check among them) apply.

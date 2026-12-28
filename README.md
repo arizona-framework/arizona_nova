@@ -13,14 +13,15 @@ untouched.
 
 ```erlang
 {deps, [
-    nova,
-    arizona,
-    arizona_cowboy,
-    arizona_nova
+    {nova, "0.21.12"},
+    {arizona, "0.5.0"},
+    {arizona_cowboy, "0.2.0"},
+    {arizona_nova, "0.2.0"}
 ]}.
 ```
 
-and list `arizona_nova` in your application's `applications`.
+and list `arizona_nova` in your application's `applications`. With rebar3 it brings
+Cowboy 2.23 or later, also where Nova asks for an older one.
 
 ## Setup
 
@@ -32,7 +33,14 @@ Put Arizona's middleware in front of Nova's chain, and declare the Arizona route
         {bootstrap_application, my_app},
         {cowboy_configuration, #{
             port => 8080,
-            middleware_handlers => arizona_nova:middlewares()
+            middleware_handlers => [
+                arizona_cowboy_middleware,
+                nova_router,
+                nova_plugin_handler,
+                nova_security_handler,
+                nova_handler,
+                nova_plugin_handler
+            ]
         }}
     ]},
     {arizona_nova, [
@@ -45,8 +53,9 @@ Put Arizona's middleware in front of Nova's chain, and declare the Arizona route
 ].
 ```
 
-`arizona_nova:middlewares()` is Nova's default chain with `arizona_cowboy_middleware` in
-front; pass your own chain to `arizona_nova:middlewares/1` if you customised it.
+`middleware_handlers` is Nova's default chain with `arizona_cowboy_middleware` in front, spelled
+out since a config file holds terms, not calls. Code that sets the config calls
+`arizona_nova:middlewares/0`, or `arizona_nova:middlewares/1` with a chain of your own.
 
 When `arizona_nova` starts it mounts the routes on Nova's bootstrap listener. When it stops
 (before Nova, which it depends on) it drains Arizona's live sessions, which reconnect to the
@@ -64,7 +73,7 @@ A complete application, with a live page beside a Nova controller, is in [`examp
 | `routes` | (required) | The Arizona route list |
 | `listener` | `nova_listener` | The Nova listener to mount on (the bootstrap application's) |
 | `drain_timeout` | `5000` | Milliseconds a stop waits for Arizona's sessions and requests |
-| `compress`, `error_template`, `ws_opts`, `max_content_length` | | As in `arizona_cowboy_server` |
+| `compress`, `error_template`, `ws_opts`, `max_content_length`, `max_query_keys` | | As in `arizona_cowboy_server` |
 
 ## Contributing
 

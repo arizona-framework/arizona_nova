@@ -1,2 +1,2 @@
-# Follows its deps' main branches; a lock would pin them.
+# The example runs the checkout around it; a lock would pin the published one.
 rebar.lock
