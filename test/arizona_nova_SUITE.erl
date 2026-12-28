@@ -14,6 +14,7 @@ live WebSocket, an asset) and Nova answers its own.
 -export([nova_serves_its_routes/1]).
 -export([arizona_serves_its_assets/1]).
 -export([guarded_route_answers_every_spelling/1]).
+-export([query_key_limit_is_passed_on/1]).
 -export([live_socket_connects/1]).
 -export([stopping_drains_arizona_and_leaves_nova_serving/1]).
 
@@ -25,6 +26,7 @@ all() ->
         nova_serves_its_routes,
         arizona_serves_its_assets,
         guarded_route_answers_every_spelling,
+        query_key_limit_is_passed_on,
         live_socket_connects,
         stopping_drains_arizona_and_leaves_nova_serving
     ].
@@ -47,6 +49,7 @@ init_per_suite(Config) ->
         {ws, ~"/ws", #{}},
         {asset, ~"/assets", {priv_dir, arizona, "static/assets/js"}}
     ]),
+    ok = application:set_env(arizona_nova, max_query_keys, 2),
     {ok, _} = application:ensure_all_started(arizona_nova),
     [{port, Port} | Config].
 
@@ -78,6 +81,10 @@ guarded_route_answers_every_spelling(Config) ->
     ?assertMatch({403, _}, request(Config, ~"GET", ~"/files/secret")),
     ?assertMatch({403, _}, request(Config, ~"GET", ~"/files/%73ecret")),
     ?assertMatch({403, _}, request(Config, ~"GET", ~"/files/./secret")).
+
+query_key_limit_is_passed_on(Config) ->
+    ?assertMatch({200, _}, request(Config, ~"GET", ~"/?a=1&b=2")),
+    ?assertMatch({400, _}, request(Config, ~"GET", ~"/?a=1&b=2&c=3")).
 
 %% The live view mounts over the socket: its first frame is the connect frame.
 live_socket_connects(Config) ->
