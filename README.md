@@ -13,14 +13,15 @@ untouched.
 
 ```erlang
 {deps, [
-    nova,
-    arizona,
-    arizona_cowboy,
-    arizona_nova
+    {nova, "0.21.12"},
+    {arizona, "0.5.0"},
+    {arizona_cowboy, "0.2.0"},
+    {arizona_nova, "0.2.0"}
 ]}.
 ```
 
-and list `arizona_nova` in your application's `applications`.
+and list `arizona_nova` in your application's `applications`. It brings Cowboy 2.23 or later,
+also where Nova asks for an older one.
 
 ## Setup
 
