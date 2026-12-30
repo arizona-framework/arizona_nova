@@ -23,6 +23,28 @@ untouched.
 and list `arizona_nova` in your application's `applications`. With rebar3 it brings
 Cowboy 2.23 or later, also where Nova asks for an older one.
 
+### Mix
+
+Nova asks for exactly Cowboy 2.21.0, which Mix takes at its word. Cowboy 2.22 and later have
+security fixes, so `arizona_nova` needs those, and your `mix.exs` has to choose:
+
+```elixir
+defp deps do
+  [
+    {:arizona_nova, "~> 0.3"},
+    {:cowboy, "~> 2.23", override: true}
+  ]
+end
+```
+
+In a Mix project Nova looks for routers under other names, its own among them, and does not
+start. Name both in `config/config.exs`:
+
+```elixir
+config :nova, router_module: :nova_router
+config :my_app, router_module: :my_app_router
+```
+
 ## Setup
 
 Put Arizona's middleware in front of Nova's chain, and declare the Arizona routes:
